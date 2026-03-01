@@ -36,11 +36,11 @@ Ou executar pela classe: <b>LivroApiApplication.java</b><br>
 ✅ Banco H2 criado com sucesso<br>
 ✅ Frontend como página inicial<br>
 
-
+<br>
 <h2>Portas:</h2>
-Aplicação: http://localhost:9090
-H2 Console: http://localhost:9090/h2-console
-API REST: http://localhost:9090/api/livros
-
+Aplicação: http://localhost:9090<br>
+H2 Console: http://localhost:9090/h2-console<br>
+API REST: http://localhost:9090/api/livros<br>
+<br>
 
 Site que usei para adicionar Emojis: https://emojipedia.org/
