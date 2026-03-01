@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Minha Leitura - Gerenciador de Livros</title>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Minha Leitura</h1>
+            <p>Gerenciador de Biblioteca Pessoal</p>
+        </header>
+
+        <div class="stats" id="stats">
+            <div class="stat-card">
+                <div class="stat-value" id="totalLivros">0</div>
+                <div class="stat-label">Total de Livros</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="livrosLidos">0</div>
+                <div class="stat-label">Livros Lidos</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="livrosNaoLidos">0</div>
+                <div class="stat-label">Livros Não Lidos</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="totalAutores">0</div>
+                <div class="stat-label">Autores Únicos</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="totalPaginas">0</div>
+                <div class="stat-label">Páginas Lidas</div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="card">
+                <h2>➕ Adicionar Novo Livro</h2>
+                <form id="formNovoLivro">
+                    <div class="form-group">
+                        <label for="titulo">Título *</label>
+                        <input type="text" id="titulo" name="titulo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="autor">Autor *</label>
+                        <input type="text" id="autor" name="autor" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="isbn">ISBN *</label>
+                        <input type="text" id="isbn" name="isbn" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="genero">Gênero</label>
+                        <input type="text" id="genero" name="genero" placeholder="Ex: Ficção Científica">
+                    </div>
+                    <div class="form-group">
+                        <label for="numeroPaginas">Número de Páginas</label>
+                        <input type="number" id="numeroPaginas" name="numeroPaginas" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="dataPublicacao">Data de Publicação</label>
+                        <input type="date" id="dataPublicacao" name="dataPublicacao">
+                    </div>
+                    <div class="form-group">
+                        <label for="status">Status de Leitura *</label>
+                        <select id="status" name="status" required onchange="atualizarCamposStatus()">
+                            <option value="">Selecione um status...</option>
+                            <option value="NAO_LIDO">Falta ler</option>
+                            <option value="LENDO">Lendo</option>
+                            <option value="LIDO">Lido</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="inicioLeitura">Começou a leitura em:</label>
+                        <input type="date" id="inicioLeitura" name="inicioLeitura">
+                    </div>
+                    <div class="form-group" id="grupoNota" style="display: none;">
+                        <label for="nota">Nota (0-5 estrelas)</label>
+                        <select id="nota" name="nota">
+                            <option value="">Selecione uma nota...</option>
+                            <option value="1">⭐ 1 - Péssimo</option>
+                            <option value="2">⭐⭐ 2 - Ruim</option>
+                            <option value="3">⭐⭐⭐ 3 - Bom</option>
+                            <option value="4">⭐⭐⭐⭐ 4 - Muito Bom</option>
+                            <option value="5">⭐⭐⭐⭐⭐ 5 - Excelente</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="grupoComentario" style="display: none;">
+                        <label for="comentario">Comentário sobre o livro</label>
+                        <textarea id="comentario" name="comentario" placeholder="Escreva suas impressões sobre o livro..."></textarea>
+                    </div>
+                    <div class="button-group">
+                        <button type="submit" class="btn-primary">Adicionar Livro</button>
+                        <button type="reset" class="btn-secondary">Limpar</button>
+                    </div>
+                    <div id="mensagemFormulario"></div>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>🔍 Buscar Livros</h2>
+
+                <div class="tabs">
+                    <button class="tab-button active" onclick="mudaAbaTodosLivros()">Todos</button>
+                    <button class="tab-button" onclick="mudaAbaGenero()">Por Gênero</button>
+                    <button class="tab-button" onclick="mudaAbaAutor()">Por Autor</button>
+                </div>
+
+                <div id="abaTodos" class="tab-content active">
+                    <div class="button-group">
+                        <button class="btn-primary" onclick="carregarTodosLivrosBusca()">Carregar Todos os Livros</button>
+                    </div>
+                </div>
+
+                <div id="abaGenero" class="tab-content">
+                    <div class="search-group">
+                        <input type="text" id="generoBusca" placeholder="Digite o gênero...">
+                        <button class="btn-primary" onclick="buscarPorGenero()">Buscar</button>
+                    </div>
+                </div>
+
+                <div id="abaAutor" class="tab-content">
+                    <div id="listaAutores" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-height: 300px; overflow-y: auto; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"></div>
+                </div>
+
+                <div id="resultadoBusca"></div>
+            </div>
+        </div>
+
+
+        <div class="card">
+            <h2>📖 Biblioteca</h2>
+            <div id="listaLivros" class="book-grid"></div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
